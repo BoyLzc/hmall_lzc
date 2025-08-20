@@ -1,0 +1,4 @@
+hm:
+  db:
+    host: mysql # docker容器名称 容器在一个网段才能连通
+    pw: 632116

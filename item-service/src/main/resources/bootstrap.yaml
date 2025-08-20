@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: item-service
+  profiles:
+    active: local
+  cloud:
+    nacos:
+      server-addr: 117.72.220.75:8848
+#      discovery: # 服务注册相关配置
+#        timeout: 10000 # 客户端超时时间
+#        heart-beat-interval: 5000
+#        heart-beat-timeout: 20000
+#        register-enabled: true # 注册失败重试
+#        fail-fast: false # 关闭快速失败
+#        # 重试机制
+#        retry:
+#          enabled: true
+#          max-retry: 3
+#          retry-interval: 2000
+      config: # 配置中心相关配置
+        file-extension: yaml
+#        timeout: 10000 # 配置中心超时时间
+#        refresh-enabled: true # 配置中心是否支持动态刷新
+#        # 重试机制
+#        retry:
+#          enabled: true
+#          max-retry: 3
+#          retry-interval: 2000
+        shared-configs:
+          - data-id: shared-jdbc.yaml
+          - data-id: shared-logs.yaml
+          - data-id: shared-swagger.yaml
+          - data-id: shared-seata.yaml

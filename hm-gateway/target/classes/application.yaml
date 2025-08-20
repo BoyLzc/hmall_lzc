@@ -1,0 +1,45 @@
+server:
+  port: 8080 # 网关端口
+#spring: 动态路由 在nacos中配置，不在此配置文件中写死（拓展）
+#  application:
+#    name: gateway
+#  cloud:
+#    nacos:
+#      server-addr: 117.72.220.75:8848
+#      # 添加以下配置
+#    gateway:
+#      routes:
+#          - id: item-service
+#            uri: lb://item-service
+#            predicates:
+#              - Path=/items/**, /search/**
+#          - id: user-service
+#            uri: lb://user-service
+#            predicates:
+#              - Path=/users/**, /addresses/**
+#          - id: cart-service
+#            uri: lb://cart-service
+#            predicates:
+#              - Path=/carts/**
+#          - id: trade-service
+#            uri: lb://trade-service
+#            predicates:
+#              - Path=/orders/**
+#          - id: pay-service
+#            uri: lb://pay-service
+#            predicates:
+#              - Path=/pay-orders/**
+#      default-filters:
+#        - PrintAny=1,2,3
+hm:
+  jwt:
+    location: classpath:hmall.jks
+    alias: hmall
+    password: hmall123
+    tokenTTL: 30m
+  auth:
+    excludePaths: # 无需登录（拦截）的请求
+      - /search/**
+      - /users/login
+      - /items/**
+      - /hi

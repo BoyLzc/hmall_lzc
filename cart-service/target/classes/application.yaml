@@ -1,0 +1,25 @@
+server:
+  port: 8082 # 每个微服务的端口号都不一样
+  tomcat: # tomcat配置 ---> 测试线程隔离
+    threads:
+      max: 25
+    accept-count: 25
+    max-connections: 100
+feign:
+  okhttp:
+    enabled: true
+  sentinel: # OpenFegin 限流
+    enabled: true
+hm:
+  db:
+    database: hm-cart
+  swagger:
+    title: "黑马商城购物车服务接口文档"
+    des: "黑马商城购物车服务接口文档"
+    package: com.hmall.cart.controller
+spring:
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8090 # Sentinel 控制台
+      http-method-specify: true # 是否设置请求方式作为资源名称（RestFul风格推荐设置为true）
